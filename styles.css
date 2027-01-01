@@ -1,0 +1,675 @@
+/* ==========================================================================
+   Sombra Lunar — Estilos Pixel Art Acción Espacial
+   Fusiona estética Stardew Valley nocturna con acción clásica Metal Slug.
+   ========================================================================== */
+
+:root {
+  --bg-void: #0a0714;
+  --bg-plaque: rgba(20, 14, 38, 0.93);
+  --bg-pill: rgba(16, 11, 32, 0.84);
+
+  --border-plum: #4d3a78;
+  --border-gold: #e0a643;
+  --border-cyan: #57d6e6;
+  --border-shadow: #090612;
+
+  --text-moon: #eef2ff;
+  --text-lilac: #bfb3db;
+  --text-gold: #ffd978;
+  --text-cyan: #7ff0ff;
+  --text-danger: #f27c96;
+
+  --btn-gold-top: #f7c75c;
+  --btn-gold-mid: #d9942f;
+  --btn-gold-bot: #9d5c16;
+
+  --font-pixel: "Courier New", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 25%, #231643 0%, #110b21 58%, #07050f 100%);
+  color: var(--text-moon);
+  font-family: var(--font-pixel);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+/* Contenedor centrado de pantalla completa */
+.game-shell {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+/* Marco 16:9 escalable */
+.stage-frame {
+  position: relative;
+  width: min(100vw, 177.78vh);
+  height: min(100vh, 56.25vw);
+  max-width: 1440px;
+  max-height: 810px;
+  background: #0f0b1e;
+  box-shadow:
+    0 0 0 3px #2b2046,
+    0 0 0 6px #090612,
+    0 24px 70px rgba(0, 0, 0, 0.74),
+    0 0 40px rgba(98, 72, 168, 0.24);
+  overflow: hidden;
+}
+
+@media (max-width: 720px) and (orientation: portrait) {
+  .stage-frame {
+    width: 100vw;
+    height: min(100vh, 66vw);
+    box-shadow:
+      0 0 0 2px #2b2046,
+      0 12px 36px rgba(0, 0, 0, 0.7);
+  }
+}
+
+/* Lienzo pixel art nítido */
+#game-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: -webkit-crisp-edges;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* ==========================================================================
+   HUD compacto superior
+   ========================================================================== */
+.hud {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  padding: clamp(5px, 1.1vw, 10px) clamp(6px, 1.4vw, 12px);
+  pointer-events: none;
+}
+
+.hud-group {
+  display: flex;
+  align-items: center;
+  gap: clamp(4px, 0.7vw, 7px);
+}
+
+.hud-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  min-height: 25px;
+  background: var(--bg-pill);
+  border: 2px solid var(--border-plum);
+  box-shadow:
+    inset 0 2px 0 rgba(164, 142, 224, 0.16),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.35),
+    0 2px 0 var(--border-shadow);
+  color: var(--text-moon);
+  font-size: clamp(10px, 1.25vw, 13px);
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-shadow: 1px 1px 0 #080510;
+  white-space: nowrap;
+}
+
+.hud-hearts {
+  gap: 4px;
+  padding: 3px 7px;
+}
+
+/* Insignia de arma estilo Metal Slug (P / H / S) */
+.hud-weapon {
+  border-color: #6b569c;
+  color: #e9f6ff;
+  padding-left: 4px;
+}
+
+.hud-weapon.is-weapon-H {
+  border-color: #f5b942;
+  color: #ffe38f;
+}
+
+.hud-weapon.is-weapon-S {
+  border-color: #57d6e6;
+  color: #9bf7ff;
+}
+
+.weapon-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 17px;
+  padding: 0 3px;
+  background: #3d315c;
+  border: 1px solid #090612;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.hud-weapon.is-weapon-H .weapon-badge {
+  background: #d98220;
+  color: #1c0f04;
+}
+
+.hud-weapon.is-weapon-S .weapon-badge {
+  background: #2bb1c7;
+  color: #061b21;
+}
+
+.hud-bomb {
+  border-color: #9e5a49;
+  color: #ffcaa8;
+}
+
+.hud-planet {
+  border-color: #5c75ab;
+  color: #d6e4ff;
+}
+
+.hud-score {
+  border-color: #ab7c32;
+  color: var(--text-gold);
+}
+
+.hud-rescued {
+  border-color: #46998a;
+  color: #9ff5e2;
+}
+
+.hud-rescued.is-complete {
+  border-color: #6ef0d2;
+  box-shadow: 0 0 10px rgba(110, 240, 210, 0.45), 0 2px 0 var(--border-shadow);
+}
+
+/* Corazón pixel art */
+.heart-icon {
+  position: relative;
+  display: inline-block;
+  width: 12px;
+  height: 11px;
+  background: linear-gradient(#f25c7c, #d93860);
+  clip-path: polygon(
+    14% 0%, 36% 0%, 50% 18%, 64% 0%, 86% 0%,
+    100% 18%, 100% 48%, 50% 100%, 0% 48%, 0% 18%
+  );
+  filter: drop-shadow(0 1px 0 #090612);
+}
+
+.heart-icon::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 3px;
+  height: 2px;
+  background: rgba(255, 224, 232, 0.85);
+}
+
+.heart-icon.is-empty {
+  background: #36294f;
+  opacity: 0.5;
+}
+
+.heart-icon.is-empty::after {
+  display: none;
+}
+
+/* Iconos compactos */
+.hud-icon {
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.hud-icon-star {
+  width: 11px;
+  height: 11px;
+  background: linear-gradient(135deg, #fff3b8 0%, #ffd25a 55%, #cf7b21 100%);
+  clip-path: polygon(
+    50% 0%, 63% 34%, 100% 38%, 72% 62%, 81% 100%,
+    50% 80%, 19% 100%, 28% 62%, 0% 38%, 37% 34%
+  );
+}
+
+.hud-icon-bomb {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #756b8f, #2d263d 70%);
+  border: 1px solid #0a0714;
+  position: relative;
+}
+
+.hud-icon-bomb::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  right: -1px;
+  width: 4px;
+  height: 4px;
+  background: #ffd978;
+  box-shadow: 0 0 4px #ff9238;
+}
+
+.hud-icon-pow {
+  width: 10px;
+  height: 11px;
+  background: #78f0d8;
+  border: 1px solid #090612;
+  clip-path: polygon(25% 0%, 75% 0%, 100% 38%, 78% 100%, 22% 100%, 0% 38%);
+}
+
+.hud-btn {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 27px;
+  height: 25px;
+  padding: 0;
+  background: var(--bg-pill);
+  border: 2px solid var(--border-plum);
+  box-shadow: inset 0 2px 0 rgba(164, 142, 224, 0.2), 0 2px 0 var(--border-shadow);
+  color: var(--text-gold);
+  font-family: var(--font-pixel);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.hud-btn:hover {
+  border-color: var(--text-gold);
+  background: rgba(45, 31, 78, 0.92);
+}
+
+.hud-btn.is-muted {
+  color: #7c6f9c;
+  opacity: 0.78;
+}
+
+/* ==========================================================================
+   Toast flotante
+   ========================================================================== */
+.toast-banner {
+  position: absolute;
+  top: clamp(40px, 6.8vw, 52px);
+  left: 50%;
+  z-index: 12;
+  transform: translateX(-50%) translateY(-8px);
+  padding: 5px 12px;
+  background: rgba(18, 12, 36, 0.92);
+  border: 2px solid var(--border-gold);
+  box-shadow: 0 0 18px rgba(245, 185, 66, 0.35), 0 3px 0 #090612;
+  color: var(--text-gold);
+  font-size: clamp(10px, 1.3vw, 13px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-shadow: 1px 1px 0 #080510;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  white-space: nowrap;
+}
+
+.toast-banner.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ==========================================================================
+   Pantallas superpuestas
+   ========================================================================== */
+.overlay-screen {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  background: radial-gradient(circle at 50% 45%, rgba(25, 17, 48, 0.3), rgba(9, 6, 18, 0.74));
+  animation: fadeIn 0.26s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.plaque {
+  position: relative;
+  width: min(94%, 530px);
+  padding: clamp(14px, 2.8vw, 26px) clamp(16px, 3.4vw, 30px);
+  background: var(--bg-plaque);
+  border: 3px solid var(--border-gold);
+  box-shadow:
+    inset 0 0 0 2px #4c3774,
+    inset 0 0 28px rgba(102, 74, 168, 0.25),
+    0 0 0 3px #090612,
+    0 18px 46px rgba(0, 0, 0, 0.74),
+    0 0 34px rgba(245, 185, 66, 0.18);
+  text-align: center;
+}
+
+.plaque::before,
+.plaque::after {
+  content: "";
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  background: var(--text-gold);
+  box-shadow: 0 0 6px rgba(255, 217, 120, 0.65);
+}
+
+.plaque::before { top: 6px; left: 6px; }
+.plaque::after { top: 6px; right: 6px; }
+
+.plaque-crest {
+  color: var(--text-gold);
+  font-size: clamp(12px, 1.7vw, 16px);
+  letter-spacing: 0.28em;
+  text-shadow: 0 0 10px rgba(255, 217, 120, 0.6);
+  margin-bottom: 5px;
+}
+
+.crest-dim {
+  color: #a993d9;
+  text-shadow: none;
+}
+
+.game-title {
+  margin: 0 0 7px;
+  font-size: clamp(23px, 4.6vw, 42px);
+  line-height: 1.05;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fff3cc;
+  text-shadow: 0 3px 0 #704114, 0 5px 0 #120b24, 0 0 22px rgba(255, 206, 102, 0.45);
+}
+
+.overlay-heading {
+  margin: 0 0 7px;
+  font-size: clamp(19px, 3.5vw, 30px);
+  line-height: 1.15;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-gold);
+  text-shadow: 0 3px 0 #120b24, 0 0 16px rgba(255, 206, 102, 0.38);
+}
+
+.heading-danger {
+  color: var(--text-danger);
+  text-shadow: 0 3px 0 #120b24, 0 0 16px rgba(242, 124, 150, 0.35);
+}
+
+.game-subtitle,
+.overlay-desc {
+  margin: 0 auto clamp(10px, 2vw, 16px);
+  max-width: 450px;
+  color: var(--text-lilac);
+  font-size: clamp(11px, 1.38vw, 13px);
+  line-height: 1.45;
+  text-shadow: 1px 1px 0 #090612;
+}
+
+.title-actions,
+.overlay-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.overlay-actions {
+  margin-bottom: 0;
+}
+
+.pixel-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: clamp(8px, 1.2vw, 11px) clamp(16px, 2.6vw, 26px);
+  font-family: var(--font-pixel);
+  font-size: clamp(12px, 1.55vw, 15px);
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: 2px solid #090612;
+  transition: transform 0.08s ease, filter 0.14s ease;
+}
+
+.pixel-btn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.pixel-btn:active {
+  transform: translateY(2px);
+}
+
+.pixel-btn-gold {
+  background: linear-gradient(180deg, var(--btn-gold-top) 0%, var(--btn-gold-mid) 58%, var(--btn-gold-bot) 100%);
+  color: #211206;
+  text-shadow: 0 1px 0 rgba(255, 240, 185, 0.55);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 248, 214, 0.65),
+    inset 0 -3px 0 rgba(88, 42, 6, 0.5),
+    0 4px 0 #090612,
+    0 0 18px rgba(245, 185, 66, 0.36);
+}
+
+.pixel-btn-secondary {
+  background: linear-gradient(180deg, #4b3975 0%, #322452 100%);
+  color: var(--text-moon);
+  text-shadow: 1px 1px 0 #090612;
+  box-shadow:
+    inset 0 2px 0 rgba(190, 174, 242, 0.28),
+    inset 0 -3px 0 rgba(18, 12, 34, 0.65),
+    0 4px 0 #090612;
+}
+
+/* Selector de planetas */
+.level-select-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+  margin-bottom: 12px;
+}
+
+.level-chip {
+  padding: 5px 9px;
+  background: rgba(18, 13, 36, 0.9);
+  border: 2px solid #48386e;
+  color: var(--text-lilac);
+  font-family: var(--font-pixel);
+  font-size: clamp(10px, 1.18vw, 12px);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.level-chip:hover {
+  border-color: #9e88d4;
+  color: var(--text-moon);
+}
+
+.level-chip.is-selected {
+  border-color: var(--text-gold);
+  color: var(--text-gold);
+  background: rgba(58, 39, 82, 0.92);
+  box-shadow: 0 0 10px rgba(255, 217, 120, 0.25);
+}
+
+.controls-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 12px;
+  padding-top: 9px;
+  border-top: 1px solid rgba(132, 108, 186, 0.35);
+  color: #a69ac7;
+  font-size: clamp(10px, 1.15vw, 11px);
+}
+
+kbd {
+  display: inline-block;
+  padding: 1px 4px;
+  margin: 0 1px;
+  background: #2b2048;
+  border: 1px solid #675496;
+  box-shadow: 0 1px 0 #090612;
+  color: #f3e8c8;
+  font-family: var(--font-pixel);
+  font-size: 0.92em;
+  font-weight: 700;
+}
+
+/* Cuadrícula de estadísticas de victoria */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+  margin: 0 auto 16px;
+}
+
+.stat-box {
+  padding: 7px 5px;
+  background: rgba(16, 11, 31, 0.85);
+  border: 2px solid #4c3974;
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.4);
+}
+
+.stat-label {
+  display: block;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #a99ec9;
+  margin-bottom: 3px;
+}
+
+.stat-value {
+  display: block;
+  font-size: clamp(13px, 1.8vw, 17px);
+  font-weight: 800;
+  color: var(--text-gold);
+  text-shadow: 1px 1px 0 #080510;
+}
+
+/* ==========================================================================
+   Controles táctiles para celular (mover + disparar + bomba + saltar)
+   ========================================================================== */
+.touch-controls {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 15;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+  pointer-events: none;
+}
+
+.touch-pad-left,
+.touch-pad-right {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.touch-btn {
+  pointer-events: auto;
+  width: clamp(44px, 10vw, 58px);
+  height: clamp(44px, 10vw, 58px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(24, 17, 46, 0.62);
+  border: 2px solid rgba(164, 142, 224, 0.58);
+  border-radius: 10px;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.14), 0 3px 0 rgba(9, 6, 18, 0.72);
+  color: #eef2ff;
+  font-family: var(--font-pixel);
+  font-size: clamp(17px, 3.6vw, 22px);
+  font-weight: 900;
+  touch-action: none;
+  cursor: pointer;
+}
+
+.touch-btn-fire {
+  background: rgba(22, 74, 92, 0.72);
+  border-color: rgba(112, 232, 255, 0.8);
+  color: #a8f8ff;
+}
+
+.touch-btn-bomb {
+  width: clamp(38px, 8.6vw, 48px);
+  height: clamp(38px, 8.6vw, 48px);
+  background: rgba(94, 42, 34, 0.72);
+  border-color: rgba(255, 168, 122, 0.78);
+  color: #ffd3b5;
+  font-size: clamp(14px, 3vw, 17px);
+}
+
+.touch-btn-jump {
+  background: rgba(92, 58, 18, 0.72);
+  border-color: rgba(255, 217, 120, 0.82);
+  color: var(--text-gold);
+}
+
+.touch-btn.is-pressed {
+  transform: translateY(2px) scale(0.95);
+  filter: brightness(1.3);
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 821px) {
+  .touch-controls {
+    display: none;
+  }
+}
+
+@media (max-height: 440px) {
+  .plaque { padding: 10px 14px; }
+  .game-subtitle { margin-bottom: 8px; }
+  .controls-legend { display: none; }
+}
